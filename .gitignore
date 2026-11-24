@@ -1,0 +1,8 @@
+node_modules
+dist
+.vite-cache
+.sites-runtime
+.DS_Store
+*-qa.jpg
+comparison-*.jpg
+design-qa.md
