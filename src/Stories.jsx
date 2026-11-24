@@ -4,6 +4,7 @@ import {
   Package, ShieldCheck, UserCircle, WarningCircle,
 } from "@phosphor-icons/react";
 import { demoHref, pilotQuestions, productPath, products, siteHref, workflowRoles } from "./content.js";
+import { sceneArt } from "./Scenes.jsx";
 
 const sourceIcons = [ClipboardText, Package, Flask];
 
@@ -22,9 +23,9 @@ export function SectionHeading({ id, label, title, children }) {
   </div>;
 }
 
-export function EvidenceList({ title, items, sample = true }) {
+export function EvidenceList({ title, items, sample = true, heading: Heading = "h3" }) {
   return <div className="evidence-panel">
-    <header><h3>{title}</h3>{sample && <span>Fictional case</span>}</header>
+    <header><Heading>{title}</Heading>{sample && <span>Fictional case</span>}</header>
     <dl>{items.map(([label, value, review]) => <div key={label}>
       <dt>{label}</dt><dd className={review ? "evidence-review" : ""}>
         {review && <WarningCircle size={16} aria-hidden="true" />}{value}
@@ -39,10 +40,10 @@ const problems = [
   { title: "Unclear ownership", explainer: "The records show a discrepancy and the review still needs an owner.", values: ["DEMO-C03", "DEMO-C03", "DEMO-C30"], state: "Owner unassigned" },
 ];
 
-export function SourceCards({ explore = false }) {
+export function SourceCards({ explore = false, entrance = true }) {
   const [active, setActive] = useState(0);
   const item = problems[active];
-  return <figure className="source-figure" data-reveal="right">
+  return <figure className="source-figure" data-reveal={entrance ? "right" : undefined}>
     <div className="figure-top"><span>Three records for one specimen</span><small>Fictional case</small></div>
     {explore && <div className="scenario-controls" role="group" aria-label="Discrepancy scenario">
       {problems.map(({ title }, index) => <button key={title} type="button" aria-pressed={active === index} onClick={() => setActive(index)}>{title}</button>)}
@@ -60,10 +61,12 @@ export function SourceCards({ explore = false }) {
   </figure>;
 }
 
-export function ProductGrid() {
-  return <div className="product-grid catalog-grid" data-card-group>
+export function ProductGrid({ dimensional = false }) {
+  return <div className={"product-grid catalog-grid" + (dimensional ? " dimensional-catalog" : "")} data-card-group>
     {products.map((product) => <a className="product-card catalog-card" href={siteHref(productPath(product))} key={product.slug} data-story-card>
-      <img src={product.image} width="464" height="298" alt="" loading="lazy" />
+      {dimensional
+        ? <span className={"catalog-art tone-" + sceneArt[product.slug].tone}><img src={sceneArt[product.slug].src} width="1200" height="800" alt="" loading="lazy" /></span>
+        : <img src={product.image} width="464" height="298" alt="" loading="lazy" />}
       <span className="product-title">{product.name}<ArrowRight size={21} aria-hidden="true" /></span>
       <span className="product-summary">{product.summary}</span>
     </a>)}

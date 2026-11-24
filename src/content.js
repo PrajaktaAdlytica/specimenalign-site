@@ -4,6 +4,8 @@ export const products = [
     summary: "Start with the operating room’s expected specimen list.",
     headline: "Give every specimen a record to match.",
     detail: "Create a reviewable list from the procedure documentation and keep the source record within reach.",
+    audience: "Operating room nurses",
+    output: "A reviewable list with a source link for each expected specimen.",
     target: "#record-fields",
     steps: [
       ["Open the case", "Start from the hospital’s procedure identifier and the documented specimen list."],
@@ -18,6 +20,8 @@ export const products = [
     summary: "Compare procedure, transfer, and pathology receipt records.",
     headline: "Find where the records disagree.",
     detail: "Compare the three source records, see the identifiers and timestamps behind a suggested match, and flag what still needs review.",
+    audience: "OR nurses and pathology receiving staff",
+    output: "Suggested matches and a review queue for missing or conflicting records.",
     target: "#comparison", pilot: true,
     steps: [
       ["Compare the sources", "Bring together authorized case, transfer, and pathology intake records."],
@@ -32,6 +36,8 @@ export const products = [
     summary: "Assign an owner and keep each discrepancy’s evidence together.",
     headline: "Give the discrepancy an owner.",
     detail: "Review the evidence side by side, follow the hospital’s escalation process, and record how a discrepancy was resolved.",
+    audience: "Specimen quality coordinators",
+    output: "An assigned exception with the source evidence and the reviewer’s decision.",
     target: "#review",
     steps: [
       ["Assign the exception", "Route an unresolved item to the appropriate team using the agreed review process."],
@@ -46,6 +52,8 @@ export const products = [
     summary: "See what was confirmed, what is open, and who signed off.",
     headline: "Keep the evidence with the sign-off.",
     detail: "Give the team a case-level record of confirmed receipts, outstanding items, reviewed evidence, and authorized closure.",
+    audience: "Pathology receiving and specimen quality teams",
+    output: "A case-level record of receipts, open items, and staff sign-off.",
     target: "#report",
     steps: [
       ["Check what remains open", "See confirmed and pending items alongside the latest evidence."],

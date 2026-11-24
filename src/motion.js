@@ -30,6 +30,32 @@ function atlasIntro(root, wide) {
     }, 1.04);
 }
 
+function interiorMotion(hero, wide) {
+  const art = hero.querySelectorAll("[data-interior-art]");
+  const panels = hero.querySelectorAll("[data-interior-panel]");
+  if (!location.hash || location.hash.startsWith("#/")) {
+    const sequence = gsap.timeline({ defaults: { ease: "power3.out" } });
+    sequence
+      .from(hero.querySelector("[data-interior-heading]"), { yPercent: 72, opacity: 0.28, duration: 0.83 }, 0)
+      .from(hero.querySelectorAll("[data-interior-copy]"), { opacity: 0.25, y: 18, duration: 0.62, stagger: 0.085 }, 0.09);
+    if (art.length) {
+      sequence.fromTo(art,
+        { opacity: 0.18, y: 30, scale: 1.035, clipPath: "inset(16% 4% 12% 4% round 12px)" },
+        { opacity: 1, y: 0, scale: 1, clipPath: "inset(0 0 0 0 round 12px)", clearProps: "clipPath", duration: 0.97 },
+        0.16);
+    }
+    if (panels.length) {
+      sequence.from(panels, { opacity: 0.32, y: 23, x: wide ? 15 : 0, duration: 0.61 }, 0.38);
+    }
+  }
+  const depth = hero.querySelector("[data-interior-depth]");
+  if (depth && wide) {
+    gsap.to(depth, { y: -23, ease: "none", scrollTrigger: {
+      trigger: hero, start: "top 104px", end: "bottom 10%", scrub: 0.55,
+    } });
+  }
+}
+
 export function useStoryMotion(page, route) {
   useLayoutEffect(() => {
     const root = page.current;
@@ -63,6 +89,7 @@ export function useStoryMotion(page, route) {
           .to(atlas.querySelector("[data-atlas-depth]"), { y: conditions.wide ? -17 : -3 }, 0)
           .to(atlas.querySelector("[data-atlas-plane]"), { y: 22 }, 0);
       }
+      root.querySelectorAll("[data-interior-hero]").forEach((hero) => interiorMotion(hero, conditions.wide));
 
       root.querySelectorAll("[data-chapter-plane]").forEach((plane) => {
         gsap.fromTo(plane, { yPercent: -6 }, { yPercent: 7, ease: "none", scrollTrigger: {

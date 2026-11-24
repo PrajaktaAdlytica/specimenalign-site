@@ -166,8 +166,6 @@
 }
 .route-band h2 { font-size: clamp(28px, 3.7vw, 42px); }
 .route-band p { margin-top: 7px; color: var(--muted); line-height: 1.5; }
-.team-figure img { width: 100%; height: auto; border-radius: 14px; }
-.team-figure figcaption { margin-top: 8px; color: var(--muted); font-size: .83rem; }
 
 .intake-page .page-split { align-items: start; }
 .intake-page .editorial-intro h1 { max-width: 14ch; }

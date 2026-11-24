@@ -5,17 +5,25 @@ import {
 } from "@phosphor-icons/react";
 import { demoHref, demoInterest, products, siteHref } from "./content.js";
 import { Comparison, Review } from "./Review.jsx";
+import { IllustratedStage, SceneBand, SceneHero, sceneArt } from "./Scenes.jsx";
 import {
   Assurances, Closing, EvidenceList, FAQ, Intro, PilotCards, ProductGrid,
   Roles, SectionHeading, SourceCards, WorkflowDiagram,
 } from "./Stories.jsx";
 
 function ProductsPage() {
-  return <div className="shell editorial-page">
-    <Intro label="Products" title="Four products for one specimen handoff.">
-      Start with the operating room’s expected list. Carry the evidence through matching, exception review, and staff-authorized closure.
-    </Intro>
-    <ProductGrid />
+  return <div className="shell editorial-page catalog-page">
+    <SceneHero label="Products" id="products-page-title" title="Four products for one specimen handoff."
+      description="Start with the operating room’s expected list. Carry the evidence through matching, exception review, and staff-authorized closure."
+      actions={<a className="button button-outline" href="#product-suite">Browse the suite</a>}>
+      <IllustratedStage art={sceneArt.atlas} compact><div className="stage-summary">
+        <strong>From case capture to staff sign-off</strong><span>Four views of the same handoff</span>
+      </div></IllustratedStage>
+    </SceneHero>
+    <SceneBand tone="mint" labelledBy="product-suite">
+      <SectionHeading id="product-suite" title="Explore the product suite." />
+      <ProductGrid dimensional />
+    </SceneBand>
     <section className="editorial-section">
       <SectionHeading title="Follow the case across products.">Each product handles a distinct part of reconciliation and keeps the original evidence available to reviewers.</SectionHeading>
       <WorkflowDiagram />
@@ -26,14 +34,12 @@ function ProductsPage() {
 
 function ProblemPage() {
   return <div className="shell editorial-page">
-    <div className="page-split">
-      <Intro label="The problem" title="The same handoff can leave different records.">
-        The procedure team, transport team, and pathology lab each document their part of a handoff. Reviewers need to know what happened when one record is missing or the identifiers disagree.
-      </Intro>
-      <SourceCards explore />
-    </div>
-    <section className="editorial-section">
-      <SectionHeading title="A discrepancy creates three jobs.">Staff have to find the evidence, decide who owns the issue, and document whether the handoff can close.</SectionHeading>
+    <SceneHero label="The problem" id="problem-page-title" title="The same handoff can leave different records."
+      description="The procedure team, transport team, and pathology lab each document their part of a handoff. Reviewers need to know what happened when one record is missing or the identifiers disagree.">
+      <IllustratedStage art={sceneArt["handoff-match"]} compact><SourceCards explore entrance={false} /></IllustratedStage>
+    </SceneHero>
+    <SceneBand tone="sand" labelledBy="problem-jobs-title">
+      <SectionHeading id="problem-jobs-title" title="A discrepancy creates three jobs.">Staff have to find the evidence, decide who owns the issue, and document whether the handoff can close.</SectionHeading>
       <div className="editorial-card-grid" data-card-group>
         {[
           [FileText, "Find the original records", "Locate the procedure entry, the transport record, and the official lab intake before deciding whether they describe the same specimen."],
@@ -44,7 +50,7 @@ function ProblemPage() {
           <h3>{title}</h3><p>{detail}</p>
         </article>)}
       </div>
-    </section>
+    </SceneBand>
     <div className="route-band">
       <div><h2>See who does what next.</h2><p>Explore the shared workflow by hospital role.</p></div>
       <a className="button" href={siteHref("/solutions")}>Explore solutions</a>
@@ -54,10 +60,17 @@ function ProblemPage() {
 
 function SolutionsPage() {
   return <div className="shell editorial-page">
-    <Intro label="Solutions" title="Give each team a clear part in the review.">
-      Operating room and pathology staff can follow the same handoff while the quality coordinator keeps review responsibilities visible.
-    </Intro>
-    <Roles />
+    <SceneHero label="Solutions" id="solutions-page-title" title="Give each team a clear part in the review."
+      description="Operating room and pathology staff can follow the same handoff while the quality coordinator keeps review responsibilities visible."
+      actions={<a className="button button-outline" href="#hospital-roles">Explore the roles</a>}>
+      <IllustratedStage art={sceneArt.workspace} compact><div className="stage-summary">
+        <strong>One shared handoff</strong><span>Operating room · Pathology receiving · Specimen quality</span>
+      </div></IllustratedStage>
+    </SceneHero>
+    <SceneBand tone="mint" labelledBy="hospital-roles">
+      <SectionHeading id="hospital-roles" title="Choose a point of view." />
+      <Roles />
+    </SceneBand>
     <section className="editorial-section">
       <SectionHeading label="For pathology operations directors" title="Choose one workflow to validate.">
         Start with one operating room service and its receiving lab, then look at reviewer workload and match quality before expanding.
@@ -70,12 +83,17 @@ function SolutionsPage() {
 
 function PlatformPage() {
   return <div className="shell editorial-page">
-    <div className="page-split platform-split">
-      <Intro label="Platform" title="One review record, from source to sign-off.">
-        SpecimenAlign compares the expected specimen list with transfer and pathology receipt records. Matching uses shared identifiers and timestamps to suggest which records belong together.
-      </Intro>
+    <SceneHero label="Platform" id="platform-page-title" title="One review record, from source to sign-off."
+      description="SpecimenAlign compares the expected specimen list with transfer and pathology receipt records. Matching uses shared identifiers and timestamps to suggest which records belong together."
+      actions={<a className="button button-outline" href={siteHref("/demo")}>Try the sample handoff</a>}>
+      <IllustratedStage art={sceneArt.atlas}><div className="stage-summary">
+        <strong>Link the original records to the case</strong><span>Procedure list · Transfer evidence · Pathology receipt</span>
+      </div></IllustratedStage>
+    </SceneHero>
+    <SceneBand tone="blue" labelledBy="platform-flow-title">
+      <SectionHeading id="platform-flow-title" title="Follow the evidence through the platform." />
       <WorkflowDiagram />
-    </div>
+    </SceneBand>
     <section className="editorial-section">
       <SectionHeading title="Review the evidence behind a suggestion.">
         When the records disagree, reviewers can inspect the original evidence, assign follow-up, and record a decision before closure.
@@ -95,13 +113,24 @@ function PlatformPage() {
 }
 
 function PricingPage() {
-  return <div className="shell editorial-page">
-    <Intro label="Pricing" title="Pilot the workflow. Then scope a subscription.">
-      Evaluate Handoff Match in one service before deciding how to roll out. Both engagements are quoted for the hospital’s scope.
-    </Intro>
-    <PilotCards />
-    <section className="editorial-section">
-      <SectionHeading title="What the pilot measures">Agree the measures with the hospital, then compare the same retrospective cases with the existing process.</SectionHeading>
+  return <div className="shell editorial-page pricing-page">
+    <SceneHero label="Pricing" id="pricing-page-title" title="Pilot the workflow. Then scope a subscription."
+      description="Evaluate Handoff Match in one service before deciding how to roll out. Both engagements are quoted for the hospital’s scope."
+      actions={<a className="button" href="#pricing-options">Compare engagements</a>}>
+      <IllustratedStage art={sceneArt.pricing}>
+        <dl className="scope-snapshot">
+          <div><dt>OR service</dt><dd>One</dd></div>
+          <div><dt>Receiving lab</dt><dd>One</dd></div>
+          <div><dt>Retrospective handoffs</dt><dd>100</dd></div>
+        </dl>
+      </IllustratedStage>
+    </SceneHero>
+    <SceneBand tone="sand" className="pricing-offers" labelledBy="pricing-options">
+      <SectionHeading id="pricing-options" title="Choose how to get started.">Start with a scoped paid pilot or discuss an annual hospital subscription.</SectionHeading>
+      <PilotCards />
+    </SceneBand>
+    <SceneBand tone="mint" labelledBy="pricing-measures">
+      <SectionHeading id="pricing-measures" title="What the pilot measures">Agree the measures with the hospital, then compare the same retrospective cases with the existing process.</SectionHeading>
       <div className="measure-grid" data-card-group>
         {[
           [Clock, "Review time", "Time to reconcile a handoff"],
@@ -109,10 +138,10 @@ function PricingPage() {
           [CheckCircle, "Discrepancies found", "Missing or conflicting records confirmed by staff"],
           [WarningCircle, "False flags", "Flagged records that reviewers clear without a discrepancy"],
         ].map(([Icon, title, detail]) => <article key={title} data-story-card>
-          <Icon size={24} weight="duotone" aria-hidden="true" /><h3>{title}</h3><p>{detail}</p>
+          <span className="role-icon"><Icon size={24} weight="duotone" aria-hidden="true" /></span><h3>{title}</h3><p>{detail}</p>
         </article>)}
       </div>
-    </section>
+    </SceneBand>
     <section className="editorial-section faq-section">
       <SectionHeading title="Pricing and evaluation questions" /><FAQ />
     </section>
@@ -122,10 +151,16 @@ function PricingPage() {
 
 function TrustPage() {
   return <div className="shell editorial-page">
-    <Intro label="Deployment & data" title="Fit the hospital’s existing review process.">
-      Start by agreeing the authorized source records, access roles, and escalation process with the hospital.
-    </Intro>
-    <Assurances />
+    <SceneHero label="Deployment & data" id="deployment-page-title" title="Fit the hospital’s existing review process."
+      description="Start by agreeing the authorized source records, access roles, and escalation process with the hospital.">
+      <IllustratedStage art={sceneArt.pricing} compact><div className="stage-summary">
+        <strong>Start with one OR service and one receiving lab</strong><span>Agree the source records and review responsibilities together.</span>
+      </div></IllustratedStage>
+    </SceneHero>
+    <SceneBand tone="blue" labelledBy="access-roles-title">
+      <SectionHeading id="access-roles-title" title="Set the rules for the pilot." />
+      <Assurances />
+    </SceneBand>
     <section className="editorial-section">
       <SectionHeading title="Agree what the pilot can use.">The first evaluation covers one operating room service and its receiving lab. Matching rules and permissions are part of the pilot scope.</SectionHeading>
       <div className="page-split">
@@ -145,17 +180,12 @@ function TrustPage() {
 
 function AboutPage() {
   return <div className="shell editorial-page">
-    <div className="page-split about-split">
-      <Intro label="About SpecimenAlign" title="A clearer record of every surgical specimen handoff.">
-        We’re building SpecimenAlign for the hospital teams who document, receive, and reconcile surgical specimens. The work starts with a practical question. Do the records agree before the handoff closes?
-      </Intro>
-      <figure className="team-figure" data-reveal="right">
-        <img src="/images/receiving-team.webp" width="1200" height="800" alt="Illustrative scene of hospital staff reviewing a sealed transport carrier at a receiving desk" />
-        <figcaption>Illustration of a specimen handoff review.</figcaption>
-      </figure>
-    </div>
-    <section className="editorial-section">
-      <SectionHeading title="The people who make it work." />
+    <SceneHero label="About SpecimenAlign" id="about-page-title" title="A clearer record of every surgical specimen handoff."
+      description="We’re building SpecimenAlign for the hospital teams who document, receive, and reconcile surgical specimens. The work starts with a practical question. Do the records agree before the handoff closes?">
+      <IllustratedStage art={sceneArt.staff} caption="Illustration of a specimen handoff review." />
+    </SceneHero>
+    <SceneBand tone="mint" labelledBy="people-title">
+      <SectionHeading id="people-title" title="The people who make it work." />
       <div className="editorial-card-grid" data-card-group>
         {[
           [Flask, "Pathology operations director", "Owns the evaluation and decides which service and receiving lab should start."],
@@ -165,7 +195,7 @@ function AboutPage() {
           <span className="role-icon"><Icon size={25} weight="duotone" aria-hidden="true" /></span><h3>{title}</h3><p>{detail}</p>
         </article>)}
       </div>
-    </section>
+    </SceneBand>
     <Closing />
   </div>;
 }
@@ -184,7 +214,7 @@ function IntakeForm({ demo = false }) {
     wasSubmitted.current = submitted;
   }, [submitted]);
 
-  return <div className="intake-card" data-reveal="right">
+  return <div className="intake-card" data-interior-panel>
     {submitted ? <div className="intake-completion">
       <span className="role-icon"><CheckCircle size={25} weight="duotone" aria-hidden="true" /></span>
       <h2 ref={confirmation} tabIndex={-1}>{demo ? "Demo request preview complete" : "Contact form preview complete"}</h2>
@@ -214,51 +244,51 @@ function IntakeForm({ demo = false }) {
 
 function RequestDemoPage() {
   return <div className="shell editorial-page intake-page">
-    <div className="page-split">
-      <div>
-        <Intro label="Request a demo" title="Walk through a surgical specimen handoff.">
-          See how SpecimenAlign compares the records, investigates a discrepancy, and records a staff decision.
-        </Intro>
-        <EvidenceList sample={false} title="What we can cover" items={[
+    <SceneHero className="intake-scene" label="Request a demo" id="request-demo-page-title" title="Walk through a surgical specimen handoff."
+      description="See how SpecimenAlign compares the records, investigates a discrepancy, and records a staff decision."
+      below={<>
+        <div className="intake-atlas-strip"><img src={sceneArt.atlas.src} width="1740" height="580" alt={sceneArt.atlas.alt} /></div>
+        <EvidenceList heading="h2" sample={false} title="What we can cover" items={[
           ["The specimen list", "Case Capture"],
           ["A receipt mismatch", "Handoff Match"],
           ["Review and closure", "Exception Desk and Closure Report"],
         ]} />
         <a className="text-link" href={siteHref("/demo")}>Try the fictional case first <ArrowRight size={17} aria-hidden="true" /></a>
-      </div>
+      </>}>
       <IntakeForm demo />
-    </div>
+    </SceneHero>
   </div>;
 }
 
 function ContactPage() {
   return <div className="shell editorial-page intake-page">
-    <div className="page-split">
-      <div>
-        <Intro label="Contact" title="Talk with us about your workflow.">
-          Use this page for a general enquiry. For a walkthrough of a specific product or pilot scope, use the demo request.
-        </Intro>
+    <SceneHero className="intake-scene" label="Contact" id="contact-page-title" title="Talk with us about your workflow."
+      description="Use this page for a general enquiry. For a walkthrough of a specific product or pilot scope, use the demo request."
+      below={<>
+        <div className="intake-desk-strip"><img src={sceneArt.workspace.src} width="1200" height="800" alt={sceneArt.workspace.alt} /></div>
         <div className="contact-links">
           <a className="text-link" href={demoHref()}>Request a guided demo <ArrowRight size={17} aria-hidden="true" /></a>
           <a className="text-link" href={siteHref("/pricing")}>See pilot and subscription scope <ArrowRight size={17} aria-hidden="true" /></a>
           <a className="text-link" href={siteHref("/sign-in")}>Workspace access <ArrowRight size={17} aria-hidden="true" /></a>
         </div>
-      </div>
+      </>}>
       <IntakeForm />
-    </div>
+    </SceneHero>
   </div>;
 }
 
 function PrivacyPage() {
   return <div className="shell editorial-page">
-    <Intro label="Preview privacy" title="How this preview handles information.">
-      The interactive workflow uses a fictional specimen handoff. Use sample business details when trying the demo or contact form.
-    </Intro>
-    <EvidenceList sample={false} title="Preview data handling" items={[
-      ["Sample handoff", "Fictional records"],
-      ["Form entries", "Kept in the current browser page"],
-      ["Workspace access", "Hospital sign-in preview"],
-    ]} />
+    <SceneHero label="Preview privacy" id="privacy-page-title" title="How this preview handles information."
+      description="The interactive workflow uses a fictional specimen handoff. Use sample business details when trying the demo or contact form.">
+      <div className="information-stage tone-mint" data-interior-panel>
+        <EvidenceList heading="h2" sample={false} title="Preview data handling" items={[
+          ["Sample handoff", "Fictional records"],
+          ["Form entries", "Kept in the current browser page"],
+          ["Workspace access", "Hospital sign-in preview"],
+        ]} />
+      </div>
+    </SceneHero>
     <div className="route-band">
       <div><h2>Planning an authorized pilot?</h2><p>See what participating teams would need to agree before reviewing hospital records.</p></div>
       <a className="button button-outline" href={siteHref("/trust")}>Deployment &amp; data</a>
@@ -269,9 +299,15 @@ function PrivacyPage() {
 function DemoPage() {
   return <div className="demo-page">
     <div className="shell editorial-page">
-      <Intro label="Interactive sample" title="Follow three specimens through one case.">
-        Two receipts match the expected list. Inspect the third record, assign the discrepancy, and authorize closure when the evidence supports it.
-      </Intro>
+      <SceneHero label="Interactive sample" id="demo-page-title" title="Follow three specimens through one case."
+        description="Two receipts match the expected list. Inspect the third record, assign the discrepancy, and authorize closure when the evidence supports it."
+        actions={<a className="button" href="#comparison">Start the handoff</a>}>
+        <IllustratedStage art={sceneArt.atlas}>
+          <EvidenceList heading="h2" title="Case SA-DEMO-014" items={[
+            ["Expected specimens", "3"], ["Confirmed receipts", "2"], ["Identifier discrepancy", "1 needs review", true],
+          ]} />
+        </IllustratedStage>
+      </SceneHero>
     </div>
     <Comparison />
     <Review />
