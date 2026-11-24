@@ -17,7 +17,7 @@ After the build, `node scripts/build-offline.mjs prototype.html` creates a self-
 
 ## What to try
 
-Open **See a sample handoff**. Select one of the three fictional specimen IDs and compare the original transfer and receipt records. Assign the discrepancy to pathology receiving and request evidence to see the open case. View the corrected fictional receipt, record the review decision, and select **Simulate staff sign-off** to see the closed report.
+Open **Try the sample handoff**. Select one of the three fictional specimen IDs and compare the original transfer and receipt records. Assign the discrepancy to pathology receiving and request evidence to see the open case. View the corrected fictional receipt, record the review decision, and select **Simulate staff sign-off** to see the closed report.
 
 The site uses synthetic records and browser-local interaction state. The request form previews the intake experience and sign-in previews hospital SSO. Both use local state.
 
