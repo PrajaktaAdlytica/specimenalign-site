@@ -69,7 +69,7 @@ export function Header({ route }) {
   }, [open]);
 
   useEffect(() => {
-    const mobile = window.matchMedia("(max-width: 1024px)");
+    const mobile = window.matchMedia("(max-width: 1060px)");
     const closeOnResize = () => setOpen(null);
     mobile.addEventListener("change", closeOnResize);
     return () => mobile.removeEventListener("change", closeOnResize);

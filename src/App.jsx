@@ -11,15 +11,14 @@ import { useStoryMotion } from "./motion.js";
 
 function ChapterFrame({ tone, children }) {
   return <div className={"chapter-frame frame-" + tone}>
-    <div className="chapter-plane" data-chapter-plane aria-hidden="true" />
-    <div className="chapter-content">{children}</div>
+    {children}
   </div>;
 }
 
 function HomePage() {
   return <>
     <HomeAtlas />
-    <ChapterFrame tone="blueprint">
+    <ChapterFrame tone="records">
       <section className="shell page-split home-problem" id="problem" aria-labelledby="home-problem-title">
         <div className="split-copy" data-reveal="left">
           <p className="section-label">The problem</p>

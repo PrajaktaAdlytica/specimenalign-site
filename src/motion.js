@@ -86,22 +86,15 @@ export function useStoryMotion(page, route) {
           trigger: atlas, start: "top 38%", end: "bottom 12%", scrub: 0.62,
         } })
           .to(atlas.querySelector("[data-atlas-camera]"), { y: conditions.wide ? -43 : -9, scale: conditions.wide ? 1.025 : 1 }, 0)
-          .to(atlas.querySelector("[data-atlas-depth]"), { y: conditions.wide ? -17 : -3 }, 0)
-          .to(atlas.querySelector("[data-atlas-plane]"), { y: 22 }, 0);
+          .to(atlas.querySelector("[data-atlas-depth]"), { y: conditions.wide ? -17 : -3 }, 0);
       }
       root.querySelectorAll("[data-interior-hero]").forEach((hero) => interiorMotion(hero, conditions.wide));
 
-      root.querySelectorAll("[data-chapter-plane]").forEach((plane) => {
-        gsap.fromTo(plane, { yPercent: -6 }, { yPercent: 7, ease: "none", scrollTrigger: {
-          trigger: plane.parentElement, start: "top bottom", end: "bottom top", scrub: true,
-        } });
-      });
-
       root.querySelectorAll("[data-reveal]").forEach((element) => {
         const direction = element.dataset.reveal;
-        const x = conditions.wide ? (direction === "left" ? -48 : direction === "right" ? 48 : 0) : 0;
-        const y = x ? 0 : direction === "down" ? -24 : 36;
-        gsap.fromTo(element, { opacity: 0.25, x, y }, {
+        const x = conditions.wide ? (direction === "left" ? -34 : direction === "right" ? 34 : 0) : 0;
+        const y = x ? 0 : direction === "down" ? -18 : 27;
+        gsap.fromTo(element, { opacity: 0.52, x, y }, {
           opacity: 1, x: 0, y: 0, ease: "power1.out",
           scrollTrigger: reveal(element),
         });
@@ -110,12 +103,12 @@ export function useStoryMotion(page, route) {
       root.querySelectorAll("[data-card-group]").forEach((group) => {
         const cards = group.querySelectorAll("[data-story-card]");
         if (conditions.wide) {
-          gsap.fromTo(cards, { opacity: 0.25, y: 34 }, {
-            opacity: 1, y: 0, stagger: 0.13, ease: "power1.out",
+          gsap.fromTo(cards, { opacity: 0.5, y: 26 }, {
+            opacity: 1, y: 0, stagger: 0.12, ease: "power1.out",
             scrollTrigger: reveal(group, "top 96%", "top 54%"),
           });
         } else {
-          cards.forEach((card) => gsap.fromTo(card, { opacity: 0.45, y: 22 }, {
+          cards.forEach((card) => gsap.fromTo(card, { opacity: 0.55, y: 18 }, {
             opacity: 1, y: 0, ease: "power1.out",
             scrollTrigger: reveal(card, "top 98%", "top 74%"),
           }));

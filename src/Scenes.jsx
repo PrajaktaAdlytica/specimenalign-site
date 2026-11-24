@@ -52,7 +52,7 @@ export function SceneHero({
 
 export function IllustratedStage({ art, caption, children, compact = false }) {
   return <figure className={"illustrated-stage tone-" + art.tone + (art.photo ? " photographic-stage" : "") + (compact ? " compact-stage" : "")}>
-    <div className="stage-backdrop" aria-hidden="true"><div className="stage-grid" /></div>
+    <div className="stage-backdrop" aria-hidden="true" />
     <div className="stage-depth" data-interior-depth>
       <img className="stage-image" data-interior-art src={art.src} width={art.width ?? 1200} height={art.height ?? 800}
         alt={art.alt} fetchPriority={compact ? "auto" : "high"} />
@@ -64,7 +64,6 @@ export function IllustratedStage({ art, caption, children, compact = false }) {
 
 export function SceneBand({ tone = "mint", className = "", labelledBy, children }) {
   return <section className={"scene-band tone-" + tone + " " + className} aria-labelledby={labelledBy}>
-    <div className="scene-band-grid" data-chapter-plane aria-hidden="true" />
-    <div className="scene-band-content">{children}</div>
+    {children}
   </section>;
 }

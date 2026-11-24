@@ -45,7 +45,6 @@ export function HomeAtlas() {
     </div>
     <figure className="cinematic-atlas" data-atlas-scene>
       <div className="atlas-viewport">
-        <div className="atlas-drafting-grid" data-atlas-plane aria-hidden="true" />
         <div className="atlas-camera" data-atlas-camera>
           <img className="atlas-model" data-atlas-model src="/images/atlas-stage.webp" width="1740" height="580"
             fetchPriority="high" alt="Cutaway model of an operating room, a connecting transfer corridor, and a pathology receiving desk" />

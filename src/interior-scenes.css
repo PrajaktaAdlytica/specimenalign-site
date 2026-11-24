@@ -2,30 +2,27 @@
   --scene-light: #e1f1e7;
   --scene-wash: #f4faf6;
   --scene-line: #d5e7db;
-  --scene-grid: #86ac9844;
 }
 .tone-blue {
   --scene-light: #e0eef2;
   --scene-wash: #f3f9fa;
   --scene-line: #d9e8eb;
-  --scene-grid: #83a8b44c;
 }
 .tone-sand {
   --scene-light: #f5e8d5;
   --scene-wash: #fdf9f1;
   --scene-line: #eddfcb;
-  --scene-grid: #b89c7844;
 }
 
 .scene-hero {
   display: grid; grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
   gap: clamp(27px, 5.35vw, 76px); align-items: center;
 }
-.product-page .scene-hero { margin-top: 24px; }
+.product-page .scene-hero { margin-top: clamp(24px, 3.6vw, 49px); }
 .scene-copy, .scene-visual { min-width: 0; }
 .scene-copy h1 {
   max-width: 14ch; overflow: clip; margin: 0 -.06em -.15em; padding: .04em .06em .15em;
-  font-size: clamp(42px, 5.3vw, 74px); line-height: .99;
+  font-size: clamp(42px, 5.3vw, 76px); line-height: 1.01;
 }
 .scene-copy h1 span { display: block; }
 .scene-label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -37,29 +34,23 @@
   max-width: 51ch; margin: 15px 0 0; color: var(--muted);
   font-size: clamp(1rem, 1.7vw, 1.15rem); line-height: 1.56;
 }
-.scene-hero .page-actions { margin-top: 20px; }
+.scene-hero .page-actions { margin-top: 23px; }
 .scene-below { margin-top: 20px; }
 [data-interior-copy]:focus-within, [data-interior-panel]:focus-within { opacity: 1 !important; }
 
 .illustrated-stage { position: relative; isolation: isolate; overflow: clip; padding: 3px; }
 .stage-backdrop {
-  position: absolute; z-index: -1; inset: 0 0 13px; overflow: hidden;
-  border: 1px solid var(--scene-line); border-radius: 17px;
-  background: radial-gradient(ellipse at 48% 35%, var(--scene-light) 0%, var(--scene-wash) 52%, #fff 92%);
-}
-.stage-grid {
-  position: absolute; inset: 0;
-  background-image: linear-gradient(var(--scene-grid) 1px, transparent 1px), linear-gradient(90deg, var(--scene-grid) 1px, transparent 1px);
-  background-size: 28px 28px; mask-image: radial-gradient(ellipse at 69% 28%, #000, transparent 68%);
+  position: absolute; z-index: -1; inset: 0;
+  background: radial-gradient(ellipse 65% 54% at 50% 46%, var(--scene-light) 0%, var(--scene-wash) 57%, transparent 98%);
 }
 .stage-depth {
   display: grid; position: relative; place-items: center; block-size: clamp(220px, 27vw, 351px);
   margin: 0; min-width: 0;
 }
-.stage-image { width: 100%; height: 100%; object-fit: contain; padding: 12px 17px 8px; }
-.stage-overlay { position: relative; z-index: 1; width: min(87%, 520px); margin: -36px auto 20px; }
+.stage-image { width: 100%; height: 100%; object-fit: contain; padding: 9px 14px 7px; }
+.stage-overlay { position: relative; z-index: 1; width: min(88%, 520px); margin: -33px auto 24px; }
 .stage-overlay > :is(.evidence-panel, .stage-summary, .scope-snapshot, .source-figure) {
-  background: #fff; border-color: var(--scene-line); box-shadow: 0 12px 29px #163d2d16, 0 2px 5px #163d2d0c;
+  background: #fff; border-color: var(--scene-line); box-shadow: var(--floating-shadow);
 }
 .stage-overlay .source-figure { padding: clamp(12px, 1.8vw, 20px); }
 .stage-overlay .evidence-panel { border-radius: 11px; }
@@ -76,25 +67,18 @@
 .compact-stage .stage-overlay { margin-top: -23px; }
 .illustrated-stage figcaption { margin: 10px 8px 0; color: var(--muted); font-size: .83rem; line-height: 1.4; }
 .photographic-stage { padding: 12px; }
-.photographic-stage .stage-backdrop { bottom: 0; }
-.photographic-stage .stage-depth { block-size: clamp(230px, 30vw, 410px); overflow: hidden; border-radius: 11px; }
+.photographic-stage .stage-depth { block-size: clamp(230px, 30vw, 410px); overflow: hidden; border-radius: 14px; }
 .photographic-stage .stage-image { object-fit: cover; padding: 0; }
 
 .scene-band {
-  position: relative; isolation: isolate; overflow: clip; margin-top: clamp(44px, 6vw, 83px);
-  padding: clamp(18px, 3.55vw, 49px); border: 1px solid var(--scene-line, var(--line)); border-radius: 18px;
-  background: radial-gradient(ellipse at 93% 20%, var(--scene-light, var(--mint)) 0%, var(--scene-wash, var(--surface)) 60%, #fff 100%);
+  margin-top: clamp(49px, 7vw, 96px);
+  padding: clamp(19px, 3.8vw, 53px); border: 1px solid var(--scene-line, var(--line)); border-radius: 16px;
+  background: var(--scene-wash, var(--surface));
 }
-.scene-band-grid {
-  position: absolute; z-index: -1; inset: -18% 0; pointer-events: none;
-  background-image: linear-gradient(var(--scene-grid) 1px, transparent 1px), linear-gradient(90deg, var(--scene-grid) 1px, transparent 1px);
-  background-size: 31px 31px; mask-image: radial-gradient(ellipse at 91% 28%, #000, transparent 68%);
-}
-.scene-band-content { position: relative; }
-.scene-band .editorial-heading { margin-bottom: 20px; }
+.scene-band .editorial-heading { margin-bottom: clamp(20px, 3vw, 37px); }
 .scene-band .editorial-heading:has(> :only-child) { display: block; }
 .scene-band .role-grid .role-card, .scene-band .measure-grid article {
-  box-shadow: 0 8px 21px #173d2d0c;
+  box-shadow: var(--panel-shadow);
 }
 
 .workflow-steps {
@@ -104,11 +88,11 @@
 .workflow-step {
   position: relative; padding: clamp(14px, 2.3vw, 25px);
   border: 1px solid var(--scene-line); border-radius: 12px; background: #fff;
-  box-shadow: 0 8px 20px #173d2d0c;
+  box-shadow: var(--panel-shadow);
 }
 .workflow-step:not(:last-child)::after {
   position: absolute; right: -18px; top: 50%; width: 17px;
-  border-top: 1px dashed var(--scene-grid); content: "";
+  border-top: 1px dashed var(--scene-line); content: "";
 }
 .workflow-step-icon {
   display: grid; place-items: center; width: 43px; height: 43px; border-radius: 8px;
@@ -130,15 +114,19 @@
 .related-link-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
 .related-link-grid > a {
   display: grid; grid-template-columns: 49px minmax(0, 1fr) auto; align-items: center; gap: 9px;
-  min-height: 82px; padding: 10px; border: 1px solid var(--line); border-radius: 10px;
-  transition: border-color .18s ease, box-shadow .18s ease, translate .18s ease;
+  min-height: 82px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: #fff;
+  transition: border-color var(--detail-duration) ease, box-shadow var(--detail-duration) var(--detail-ease), translate var(--detail-duration) var(--detail-ease);
 }
-.related-link-grid > a:hover { border-color: #91b5a0; box-shadow: 0 9px 21px #173d2d0c; translate: 0 -2px; }
-.related-art { display: grid; place-items: center; height: 48px; border-radius: 6px; background: var(--scene-wash); }
+.related-link-grid > a:is(:hover, :focus-visible) { border-color: var(--line-active); box-shadow: var(--hover-shadow); }
+.related-art { display: grid; place-items: center; height: 48px; overflow: hidden; border-radius: 7px; background: var(--scene-wash); }
 .related-art img { width: 100%; height: auto; mix-blend-mode: multiply; }
 .related-link-grid strong, .related-link-grid small { display: block; }
 .related-link-grid small { margin-top: 4px; color: var(--muted); font-size: .8rem; line-height: 1.35; }
-.related-link-grid svg { color: var(--teal); }
+.related-link-grid svg { color: var(--teal); transition: translate var(--detail-duration) var(--detail-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .related-link-grid > a:hover { translate: 0 -2px; }
+  .related-link-grid > a:hover > svg { translate: 3px 0; }
+}
 
 .dimensional-catalog .catalog-card { padding: 10px 12px 15px; }
 .catalog-art { display: block; border: 1px solid var(--scene-line); border-radius: 8px; background: radial-gradient(var(--scene-light), var(--scene-wash)); }
@@ -163,7 +151,7 @@
 .access-hero .scene-copy { max-width: 455px; }
 .access-control {
   display: grid; justify-items: start; gap: 12px; padding: 16px; border: 1px solid var(--line);
-  border-radius: 12px; background: #fff; box-shadow: 0 11px 27px #173d2d0d;
+  border-radius: 12px; background: #fff; box-shadow: var(--panel-shadow);
 }
 .access-control > p { color: var(--muted); font-size: .92rem; line-height: 1.47; }
 .access-control > .button { width: 100%; white-space: normal; }
@@ -180,7 +168,7 @@
 .intake-scene { align-items: start; }
 .intake-page .intake-card {
   border-color: #d2e4d8; background: linear-gradient(150deg, #f2faf5, #fff 38%);
-  box-shadow: 0 12px 32px #173f3014;
+  box-shadow: var(--panel-shadow);
 }
 .intake-scene .contact-links { margin-top: 9px; }
 .intake-atlas-strip, .intake-desk-strip {
