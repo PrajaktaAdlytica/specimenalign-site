@@ -77,9 +77,9 @@ export function useStoryMotion(page, route) {
         }
       });
 
-      root.querySelectorAll("[data-route-line]").forEach((line) => {
-        gsap.fromTo(line, { scaleX: 0 }, {
-          scaleX: 1, transformOrigin: "left center", ease: "none", scrollTrigger: reveal(line),
+      root.querySelectorAll("[data-flow-connector]").forEach((line) => {
+        gsap.fromTo(line, { scaleY: 0 }, {
+          scaleY: 1, transformOrigin: "top center", ease: "none", scrollTrigger: reveal(line),
         });
       });
 

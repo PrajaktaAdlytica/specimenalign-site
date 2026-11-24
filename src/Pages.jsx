@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { ArrowRight, ClipboardText, FileText, LockKey, MagnifyingGlass, WarningCircle } from "@phosphor-icons/react";
-import { productPath, products, siteHref } from "./content.js";
+import { demoHref, productPath, products, siteHref } from "./content.js";
+import { Closing } from "./Stories.jsx";
 
 const stepIcons = [ClipboardText, MagnifyingGlass, FileText];
 
-export function ProductPage({ product, onDemo }) {
+export function ProductPage({ product }) {
   return (
     <div className="shell inner-page">
-      <a className="breadcrumb" href={siteHref("/#products")}>All products</a>
+      <a className="breadcrumb" href={siteHref("/products")}>All products</a>
       <section className="product-hero" aria-labelledby="product-page-title">
         <div data-reveal="left">
           <p className="page-context">{product.name}{product.pilot && <span>Paid pilot</span>}</p>
@@ -15,7 +16,7 @@ export function ProductPage({ product, onDemo }) {
           <p className="page-intro">{product.detail}</p>
           <div className="page-actions">
             <a className="button" href={siteHref("/" + product.target)}>See the sample handoff</a>
-            <button className="button button-outline" type="button" onClick={onDemo}>Request a demo</button>
+            <a className="button button-outline" href={demoHref(product.name)}>Request a demo</a>
           </div>
         </div>
         <div className="module-visual" data-reveal="right">
@@ -54,6 +55,7 @@ export function ProductPage({ product, onDemo }) {
           <a key={item.slug} href={siteHref(productPath(item))}>{item.name}<ArrowRight size={16} aria-hidden="true" /></a>
         ))}
       </nav>
+      <Closing title={"See " + product.name + " in a handoff."} interest={product.name} />
     </div>
   );
 }
@@ -72,9 +74,9 @@ export function SignInPage() {
             onClick={() => setStarted(!started)}>Preview hospital sign-in</button>
           <div id="sign-in-preview" className="sign-in-result" hidden={!started}>
             <p role="status">Hospital SSO is planned for deployed workspaces. Try the review flow with a fictional case.</p>
-            <a href={siteHref("/#comparison")}>Open the sample handoff <ArrowRight size={16} aria-hidden="true" /></a>
+            <a href={siteHref("/demo")}>Open the sample handoff <ArrowRight size={16} aria-hidden="true" /></a>
           </div>
-          <small>Need access? <a href={siteHref("/#contact")}>Contact us</a>.</small>
+          <small>Need access? <a href={siteHref("/contact")}>Contact us</a>.</small>
         </div>
         <div className="sign-in-atlas" data-reveal="right">
           <h2>From OR list<br /> to lab receipt.</h2>

@@ -1,11 +1,11 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { productPath, products } from "../src/content.js";
+import { productPath, products, sitePages } from "../src/content.js";
 
 const output = new URL("../dist/client/", import.meta.url);
 const index = await readFile(new URL("index.html", output), "utf8");
 const routes = products.map((product) => [productPath(product), product.name, product.detail]);
-routes.push(["/sign-in", "Sign in", "Access a hospital SpecimenAlign workspace or explore the fictional handoff."]);
+routes.push(...Object.entries(sitePages).map(([path, details]) => [path, ...details]));
 
 const escapeHtml = (value) => value
   .replaceAll("&", "&amp;")

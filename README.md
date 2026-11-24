@@ -1,6 +1,6 @@
 # SpecimenAlign Pathology Atlas website
 
-An interactive marketing website for surgical specimen handoff reconciliation. The centered Pathology Atlas hero and illustrated product chapters use the approved Twin Impression identity, Newsreader, Instrument Sans, Lenis, and GSAP ScrollTrigger. The four product pages and the sign-in preview have dedicated routes.
+An interactive marketing website for surgical specimen handoff reconciliation. The centered Pathology Atlas hero and illustrated product chapters use the approved Twin Impression identity, Newsreader, Instrument Sans, Lenis, and GSAP ScrollTrigger. Dedicated pages cover the four products, the platform, the problem, hospital roles, the sample handoff, pricing, deployment, the company, contact, demo request, and sign-in.
 
 ## Run
 

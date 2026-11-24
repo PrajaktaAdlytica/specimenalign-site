@@ -57,6 +57,61 @@ export const products = [
   },
 ];
 
+export const sitePages = {
+  "/products": ["Products", "Explore the four SpecimenAlign products for surgical specimen handoff reconciliation."],
+  "/problem": ["The problem", "See how missing receipts, conflicting identifiers, and unclear ownership complicate specimen handoff review."],
+  "/solutions": ["Solutions", "Explore specimen handoff workflows for operating rooms, pathology receiving, and quality coordinators."],
+  "/platform": ["Platform", "Follow procedure, transfer, and pathology receipt records through a shared case review and staff sign-off."],
+  "/demo": ["Sample handoff", "Try a fictional three-specimen handoff from record comparison to staff sign-off."],
+  "/pricing": ["Pricing", "Learn how the paid Handoff Match pilot and annual hospital subscription are scoped."],
+  "/trust": ["Deployment & data", "Review the proposed deployment scope, access roles, source records, and hospital escalation process."],
+  "/about": ["About", "Learn what SpecimenAlign is building for pathology operations teams."],
+  "/contact": ["Contact", "Find the right route for pilot, product, or access questions."],
+  "/request-demo": ["Request a demo", "Tell us about your workflow and what you would like to see in a guided SpecimenAlign demo."],
+  "/sign-in": ["Sign in", "Access the hospital workspace preview or explore a fictional handoff."],
+  "/privacy": ["Preview privacy", "Learn how this SpecimenAlign preview handles fictional data and form entries."],
+};
+
+export const workflowRoles = [
+  {
+    id: "operating-room", name: "Operating room", tag: "Document the expected specimens",
+    context: "For OR nurses reviewing the procedure record.",
+    detail: "See which specimens the case expects and where each identifier was recorded so the receiving team has a consistent list to check.",
+    product: "case-capture", items: [["Procedure source", "OR case record"], ["Expected items", "3 specimens"], ["Open a source entry", "DEMO-C03"]],
+  },
+  {
+    id: "receiving", name: "Pathology receiving", tag: "Compare the receipt against the handoff",
+    context: "For staff at the pathology intake desk.",
+    detail: "Inspect the original transfer and lab receipt side by side. When the identifiers disagree, route the discrepancy into review with both records attached.",
+    product: "handoff-match", items: [["Transfer record", "DEMO-C03"], ["Lab receipt", "DEMO-C30"], ["Review state", "Identifier conflict"]],
+  },
+  {
+    id: "quality", name: "Specimen quality", tag: "Bring open cases to a documented decision",
+    context: "For the specimen quality coordinator.",
+    detail: "Assign an unresolved item, confirm what evidence supports the decision, and check the closure history for recurring issues.",
+    product: "exception-desk", items: [["Review owner", "Pathology receiving"], ["Evidence", "Corrected receipt reviewed"], ["Authorization", "Staff sign-off pending"]],
+  },
+];
+
+export const pilotQuestions = [
+  {
+    question: "What does the paid pilot include?",
+    answer: "The proposed evaluation covers one operating room service, its receiving lab, and 100 authorized retrospective handoffs. The scope and commercial terms are agreed with the hospital.",
+  },
+  {
+    question: "How is the annual subscription scoped?",
+    answer: "Annual hospital subscriptions are scoped by procedure volume and participating sites. The quote depends on the agreed rollout and workflow.",
+  },
+  {
+    question: "What if the systems use different identifiers?",
+    answer: "Test match quality on the approved sample first. Reviewers can inspect source identifiers and timestamps, and measure the effort and false flags when a reliable shared identifier is missing.",
+  },
+  {
+    question: "Who authorizes case closure?",
+    answer: "A staff member follows the hospital’s existing review and escalation process. The public sample shows a separate sign-off after the review decision is recorded.",
+  },
+];
+
 export function productPath(product) {
   return "/products/" + product.slug;
 }
@@ -67,8 +122,18 @@ export function siteHref(path = "/") {
   return anchor || path.endsWith("/") ? path : path + "/";
 }
 
+export function demoHref(interest) {
+  return siteHref("/request-demo") + (interest ? "?interest=" + encodeURIComponent(interest) : "");
+}
+
+export function demoInterest() {
+  const { protocol, search, hash } = window.location;
+  const params = protocol === "file:" ? hash.split("?")[1] : search;
+  return new URLSearchParams(params).get("interest") || "Handoff Match";
+}
+
 export function readRoute() {
   const { protocol, hash, pathname } = window.location;
-  const route = protocol === "file:" ? (hash.startsWith("#/") ? hash.slice(1) : "/") : pathname;
+  const route = protocol === "file:" ? (hash.startsWith("#/") ? hash.slice(1).split("?")[0] : "/") : pathname;
   return route.replace(/\/+$/, "") || "/";
 }
