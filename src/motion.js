@@ -10,7 +10,7 @@ function reveal(trigger, start = "top 96%", end = "top 58%") {
   return { trigger, start, end: "clamp(" + end + ")", scrub: true };
 }
 
-function atlasIntro(root) {
+function atlasIntro(root, wide) {
   if (location.hash && !["#/", "#top", "#main"].includes(location.hash)) return;
   const find = (name) => root.querySelectorAll("[data-" + name + "]");
   const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -22,11 +22,11 @@ function atlasIntro(root) {
       { y: 0, scale: 1, clipPath: "inset(0 0 0 0 round 16px)", opacity: 1, duration: 1.16, clearProps: "clipPath" },
       0.28)
     .from(root.querySelector(".atlas-path-edge"), { opacity: 0, duration: 0.68 }, 0.83)
-    .fromTo(find("atlas-draw"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.68, ease: "power2.inOut" }, 0.84)
+    .from(find("atlas-match-window"), { attr: { width: 0 }, duration: 0.68, ease: "power2.inOut" }, 0.84)
     .from(find("atlas-issue-window"), { attr: { width: 0 }, duration: 0.48, ease: "power2.inOut" }, 1.33)
     .from(find("atlas-node"), { opacity: 0, duration: 0.26, stagger: 0.25 }, 0.92)
     .from(find("atlas-evidence"), {
-      opacity: 0, y: 28, x: (index) => (index - 1) * 23, duration: 0.56, stagger: 0.15,
+      opacity: 0, y: 28, x: wide ? (index) => (index - 1) * 23 : 0, duration: 0.56, stagger: 0.15,
     }, 1.04);
 }
 
@@ -55,7 +55,7 @@ export function useStoryMotion(page, route) {
 
       const atlas = root.querySelector("[data-atlas-scene]");
       if (atlas) {
-        atlasIntro(root);
+        atlasIntro(root, conditions.wide);
         gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: {
           trigger: atlas, start: "top 38%", end: "bottom 12%", scrub: 0.62,
         } })

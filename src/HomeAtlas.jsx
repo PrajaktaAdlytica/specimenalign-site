@@ -12,12 +12,15 @@ function HandoffRoute() {
   const mismatch = "M 500 255 H 643 L 696 272 H 818";
   return <svg className="atlas-path" viewBox="0 0 1000 340" preserveAspectRatio="none" aria-hidden="true">
     <defs>
+      <clipPath id="atlas-match-clip">
+        <rect x="168" y="0" width="350" height="340" data-atlas-match-window />
+      </clipPath>
       <clipPath id="atlas-issue-clip">
         <rect x="493" y="0" width="350" height="340" data-atlas-issue-window />
       </clipPath>
     </defs>
     <path className="atlas-path-edge" d={confirmed + " " + mismatch} />
-    <path className="atlas-path-match" d={confirmed} pathLength="1" data-atlas-draw />
+    <path className="atlas-path-match" d={confirmed} clipPath="url(#atlas-match-clip)" />
     <path className="atlas-path-mismatch" d={mismatch} clipPath="url(#atlas-issue-clip)" />
     {[[183, 272], [500, 255], [818, 272]].map(([cx, cy], index) => <g key={cx} data-atlas-node>
       <circle className="atlas-node-ring" cx={cx} cy={cy} r="14" />
