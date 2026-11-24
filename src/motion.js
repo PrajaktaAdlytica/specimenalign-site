@@ -15,16 +15,19 @@ function atlasIntro(root) {
   const find = (name) => root.querySelectorAll("[data-" + name + "]");
   const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
   timeline
-    .from(find("hero-line"), { yPercent: 105, opacity: 0.25, duration: 0.82, stagger: 0.1 }, 0)
-    .from(find("hero-copy"), { y: 16, opacity: 0, duration: 0.55, stagger: 0.09 }, 0.34)
-    .fromTo(find("atlas-art"), { clipPath: "inset(0 50% 0 50% round 18px)", opacity: 0.2 },
-      { clipPath: "inset(0 0% 0 0% round 18px)", opacity: 1, duration: 0.88, clearProps: "clipPath" }, 0.18)
-    .from(find("atlas-label"), { opacity: 0, y: -12, duration: 0.38, stagger: 0.09 }, 0.55)
-    .from(find("atlas-route"), { scaleX: 0, transformOrigin: "left center", duration: 0.48, stagger: 0.22 }, 0.62)
-    .from(find("atlas-pin"), { opacity: 0, scale: 0.55, duration: 0.34, stagger: 0.13 }, 0.71)
-    .from(find("atlas-stem"), { scaleY: 0, transformOrigin: "top center", duration: 0.31, stagger: 0.12 }, 0.79)
-    .from(find("atlas-card"), { opacity: 0, y: 16, duration: 0.42, stagger: 0.12 }, 0.84)
-    .from(find("atlas-conflict"), { opacity: 0, y: -8, duration: 0.31 }, 1.21);
+    .from(find("hero-line"), { yPercent: 106, opacity: 0.2, duration: 0.9, stagger: 0.14 }, 0)
+    .from(find("hero-copy"), { y: 18, opacity: 0, duration: 0.52, stagger: 0.12 }, 0.26)
+    .fromTo(find("atlas-model"),
+      { y: 44, scale: 1.058, clipPath: "inset(24% 8% 15% 8% round 16px)", opacity: 0.16 },
+      { y: 0, scale: 1, clipPath: "inset(0 0 0 0 round 16px)", opacity: 1, duration: 1.16, clearProps: "clipPath" },
+      0.28)
+    .from(root.querySelector(".atlas-path-edge"), { opacity: 0, duration: 0.68 }, 0.83)
+    .fromTo(find("atlas-draw"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.68, ease: "power2.inOut" }, 0.84)
+    .from(find("atlas-issue-window"), { attr: { width: 0 }, duration: 0.48, ease: "power2.inOut" }, 1.33)
+    .from(find("atlas-node"), { opacity: 0, duration: 0.26, stagger: 0.25 }, 0.92)
+    .from(find("atlas-evidence"), {
+      opacity: 0, y: 28, x: (index) => (index - 1) * 23, duration: 0.56, stagger: 0.15,
+    }, 1.04);
 }
 
 export function useStoryMotion(page, route) {
@@ -50,12 +53,27 @@ export function useStoryMotion(page, route) {
       });
       observer.observe(root);
 
-      if (root.querySelector("[data-hero-line]")) atlasIntro(root);
+      const atlas = root.querySelector("[data-atlas-scene]");
+      if (atlas) {
+        atlasIntro(root);
+        gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: {
+          trigger: atlas, start: "top 38%", end: "bottom 12%", scrub: 0.62,
+        } })
+          .to(atlas.querySelector("[data-atlas-camera]"), { y: conditions.wide ? -43 : -9, scale: conditions.wide ? 1.025 : 1 }, 0)
+          .to(atlas.querySelector("[data-atlas-depth]"), { y: conditions.wide ? -17 : -3 }, 0)
+          .to(atlas.querySelector("[data-atlas-plane]"), { y: 22 }, 0);
+      }
+
+      root.querySelectorAll("[data-chapter-plane]").forEach((plane) => {
+        gsap.fromTo(plane, { yPercent: -6 }, { yPercent: 7, ease: "none", scrollTrigger: {
+          trigger: plane.parentElement, start: "top bottom", end: "bottom top", scrub: true,
+        } });
+      });
 
       root.querySelectorAll("[data-reveal]").forEach((element) => {
         const direction = element.dataset.reveal;
-        const x = conditions.wide ? (direction === "left" ? -42 : direction === "right" ? 42 : 0) : 0;
-        const y = x ? 0 : direction === "down" ? -22 : 28;
+        const x = conditions.wide ? (direction === "left" ? -48 : direction === "right" ? 48 : 0) : 0;
+        const y = x ? 0 : direction === "down" ? -24 : 36;
         gsap.fromTo(element, { opacity: 0.25, x, y }, {
           opacity: 1, x: 0, y: 0, ease: "power1.out",
           scrollTrigger: reveal(element),
