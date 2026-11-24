@@ -39,8 +39,8 @@ export function HomeAtlas() {
       </h1>
       <p className="hero-description" data-hero-copy>Compare what the OR expected with what pathology received. Route discrepancies for review and document staff sign-off.</p>
       <div className="hero-actions" data-hero-copy>
-        <a className="button" href={demoHref()}>Request a demo</a>
-        <a className="button button-outline" href="#comparison">See a sample handoff <ArrowRight size={17} aria-hidden="true" /></a>
+        <a className="button button-feature" href="#comparison">Try the sample handoff <ArrowRight size={17} aria-hidden="true" /></a>
+        <a className="button button-outline" href={demoHref()}>Request a demo</a>
       </div>
     </div>
     <figure className="cinematic-atlas" data-atlas-scene>

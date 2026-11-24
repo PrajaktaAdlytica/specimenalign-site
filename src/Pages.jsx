@@ -13,7 +13,7 @@ export function ProductPage({ product }) {
     <SceneHero label={product.name} id="product-page-title" title={product.headline} description={product.detail}
       tag={product.pilot ? "Paid pilot" : undefined}
       actions={<>
-        <a className="button" href={siteHref("/" + product.target)}>See the sample handoff</a>
+        <a className="button button-feature" href={siteHref("/" + product.target)}>Try the sample handoff <ArrowRight size={17} aria-hidden="true" /></a>
         <a className="button button-outline" href={demoHref(product.name)}>Request a demo</a>
       </>}>
       <IllustratedStage art={art}>

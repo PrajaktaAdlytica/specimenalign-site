@@ -52,9 +52,14 @@
 .mega-feature-copy > strong { color: var(--ink); font-size: .95rem; }
 .mega-feature-link { margin-top: 4px; }
 .mega-feature-link svg { transition: translate var(--detail-duration) var(--detail-ease); }
-.company-panel { right: -26px; display: grid; width: 276px; padding: 8px; }
-.company-panel > a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 10px 12px; border-radius: 8px; transition: background-color var(--detail-duration) ease; }
-.company-panel > a:hover, .company-panel > a[aria-current="page"] { background: #f2f8f4; }
+.company-panel {
+  top: calc(100% + (var(--header-height) - 44px) / 2 + 8px); right: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); width: 288px; padding: 8px; white-space: normal;
+}
+.company-panel > a { display: flex; align-items: center; justify-content: space-between; gap: 13px; min-height: 56px; padding: 11px 12px; border-radius: 8px; transition: background-color var(--detail-duration) ease; }
+.company-panel > a > span { min-width: 0; }
+.company-panel > a:hover { background: #f2f8f4; }
+.company-panel > a[aria-current="page"] strong { color: var(--teal); }
 .company-panel > a > svg { flex-shrink: 0; color: var(--teal); }
 .mobile-trigger { width: 44px; border: 1px solid var(--line); border-radius: 8px; }
 .mobile-trigger[aria-expanded="true"] { background: var(--mint); color: var(--teal); border-color: #b6cfbf; }
@@ -74,6 +79,11 @@
 .atlas-hero .hero-copy { position: relative; z-index: 1; }
 .cinematic-atlas { margin: clamp(-54px, -4.6vw, -21px) auto 0; width: 100%; max-width: 1216px; }
 .atlas-viewport { position: relative; isolation: isolate; padding-top: 1px; }
+.atlas-viewport::before {
+  content: ""; position: absolute; z-index: -1; inset: 20% -1% 1%; pointer-events: none;
+  background: radial-gradient(ellipse 58% 48% at 26% 66%, #eaf4eb, transparent 93%),
+    radial-gradient(ellipse 48% 51% at 75% 70%, #f1f2e5, transparent 94%);
+}
 .atlas-camera { position: relative; width: 100%; aspect-ratio: 3 / 1; }
 .atlas-model { width: 100%; height: auto; }
 .atlas-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -107,16 +117,22 @@
 .cinematic-atlas figcaption > a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .chapter-frame {
-  margin-top: clamp(67px, 8.2vw, 112px);
+  position: relative; isolation: isolate; overflow: clip; margin-top: clamp(67px, 8.2vw, 112px);
   padding-block: clamp(43px, 6.8vw, 92px); border-block: 1px solid #e9eee9;
 }
 .chapter-frame > :first-child { margin-top: 0; }
-.frame-records { background: #f7faf7; }
+.frame-records { background: linear-gradient(110deg, #f8fbf7 20%, #e4efe9 100%); }
 .frame-records .home-problem { padding-block: 0; border: 0; }
-.frame-evidence { background: linear-gradient(115deg, #f9fbfa, #eff6f4); }
+.frame-evidence { background: linear-gradient(165deg, #eff5f5 0%, #f8fbf9 48%, #e9f2ed 100%); }
 .frame-evidence .review-chapter { margin-top: clamp(43px, 6vw, 75px); }
-.frame-pilot { background: #fcfaf5; border-color: #f1ede4; }
-#contact .contact-band { border-color: #ccded1; background: linear-gradient(105deg, #f4faf5 0%, #fff 91%); }
+.frame-pilot { background: linear-gradient(130deg, #fcfaf5 30%, #f3ebdc 100%); border-color: #f1ede4; }
+@media (min-width: 821px) {
+  .frame-pilot::before {
+    content: ""; position: absolute; z-index: -1; top: -14%; right: 0; width: min(49%, 690px); height: 69%;
+    background: url("/images/scene-pricing.webp") center / contain no-repeat; mix-blend-mode: multiply; opacity: .22;
+    mask-image: linear-gradient(90deg, transparent 5%, #000 48%);
+  }
+}
 
 .site-footer {
   position: relative; isolation: isolate; overflow: clip; border-color: #204638;

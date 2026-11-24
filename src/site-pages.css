@@ -164,7 +164,15 @@
 .faq-list details[open] summary::after { content: "−"; }
 .faq-list details p { max-width: 65ch; padding: 0 22px 16px 0; color: var(--muted); line-height: 1.55; }
 .contact-band, .route-band { background: #fff; box-shadow: var(--panel-shadow); }
-.contact-band { margin-top: clamp(26px, 5vw, 66px); }
+.contact-band {
+  display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); overflow: clip;
+  margin-top: clamp(26px, 5vw, 66px); padding: 0; border-color: #d8e7dc;
+  background: radial-gradient(ellipse at 85% 63%, #dcebe0 0%, #eef5ed 45%, #fafcf9 88%);
+}
+.contact-band-copy { padding: clamp(24px, 5vw, 62px); }
+.contact-band-copy .button { margin-top: 19px; min-height: 48px; }
+.contact-band-art { align-self: center; min-width: 0; padding: 7% 7% 3% 0; mix-blend-mode: multiply; }
+.contact-band-art img { width: 100%; height: auto; }
 .home-chapter > .contact-band { margin-top: 0; }
 .route-band {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
@@ -190,6 +198,9 @@
   min-height: 44px; width: 100%; padding: 8px 10px; border: 1px solid #abbfb2; border-radius: 7px;
   background: #fff; color: var(--body); font: 400 1rem/1.4 "Instrument Sans", Arial, sans-serif;
 }
+.intake-select { position: relative; display: grid; }
+.intake-select select { appearance: none; height: 44px; padding-right: 36px; cursor: pointer; }
+.intake-select svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--teal); pointer-events: none; }
 .intake-form textarea { resize: vertical; }
 .intake-form .button { justify-self: start; margin-top: 3px; }
 .intake-completion .role-icon { margin-bottom: 12px; }
@@ -217,6 +228,8 @@
 }
 
 @media (max-width: 590px) {
+  .contact-band { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .contact-band-art { width: min(78%, 310px); padding: 0 11px 12px; margin: -13px auto 0; }
   .editorial-intro h1, .intake-page .editorial-intro h1 { max-width: none; }
   .editorial-intro > .section-lead { margin-top: 11px; }
   .role-showcase-body, .engagement-grid, .editorial-card-grid { grid-template-columns: 1fr; }

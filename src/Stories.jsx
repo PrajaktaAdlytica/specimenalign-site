@@ -115,18 +115,18 @@ export function PilotCards({ compact = false }) {
   const cardDetails = [
     { name: "Paid Handoff Match pilot", Icon: Clock, lead: "Test one OR service and its receiving lab.",
       details: ["100 authorized retrospective handoffs", "Compare reviewer time and discrepancy findings", "Review false flags and match quality"],
-      action: "Discuss the pilot", interest: "Handoff Match" },
+      action: "Discuss pilot scope", compactAction: "Explore the paid pilot", interest: "Handoff Match" },
     { name: "Annual hospital subscription", Icon: Buildings, lead: "Scope an ongoing rollout after the evaluation.",
       details: ["Annual agreement", "Scoped by procedure volume and participating sites", "Expand by service or site after validation"],
-      action: "Request an annual quote", interest: "Full platform" },
+      action: "Discuss an annual rollout", compactAction: "Explore annual pricing", interest: "Full platform" },
   ];
   return <div className="engagement-grid" data-card-group>
-    {cardDetails.map(({ name, Icon, lead, details, action, interest }) => <article className="engagement-card" key={name} data-story-card>
+    {cardDetails.map(({ name, Icon, lead, details, action, compactAction, interest }) => <article className="engagement-card" key={name} data-story-card>
       <span className="role-icon"><Icon size={26} weight="duotone" aria-hidden="true" /></span>
       <h3>{name}</h3><p>{lead}</p>
       <ul>{details.map((detail) => <li key={detail}><Check size={16} aria-hidden="true" />{detail}</li>)}</ul>
       <a className={compact ? "text-link" : "button button-outline"} href={compact ? siteHref("/pricing") : demoHref(interest)}>
-        {compact ? "See pricing and scope" : action}<ArrowRight size={16} aria-hidden="true" />
+        {compact ? compactAction : action}<ArrowRight size={16} aria-hidden="true" />
       </a>
     </article>)}
   </div>;
@@ -155,7 +155,12 @@ export function Assurances() {
 
 export function Closing({ title = "Walk through a handoff with us.", detail = "Tell us which OR service and receiving lab you’d like to start with.", interest }) {
   return <div className="contact-band">
-    <div data-reveal="left"><h2>{title}</h2><p>{detail}</p></div>
-    <div data-reveal="right"><a className="button" href={demoHref(interest)}>Request a demo</a></div>
+    <div className="contact-band-copy" data-reveal="left">
+      <h2>{title}</h2><p>{detail}</p>
+      <a className="button button-feature" href={demoHref(interest)}>Request a guided demo <ArrowRight size={17} aria-hidden="true" /></a>
+    </div>
+    <div className="contact-band-art" aria-hidden="true">
+      <img src="/images/scene-workspace.webp" width="1200" height="800" loading="lazy" alt="" />
+    </div>
   </div>;
 }

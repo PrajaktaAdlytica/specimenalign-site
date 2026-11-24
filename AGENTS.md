@@ -13,3 +13,5 @@ The approved SpecimenAlign design uses the Twin Impression logo and favicon with
 Use pure white for the main page and header. Keep the dimensional Pathology Atlas grounded in mint, blue and sand. Use smooth, unpatterned tonal surfaces for chapters and hero illustrations. Apply consistent editorial gutters, clear type hierarchy, and restrained shadows and hover motion. Use deep forest with the white Twin Impression logo in the footer. Maintain dedicated product, problem, solutions, platform, pricing, deployment, company, contact, demo, and sign-in pages. Give the public navigation and footer direct links to those routes.
 
 Use the same dimensional illustration style on interior pages, with a distinct hero for each product and functional hero visuals for pricing and workspace access. Keep the white reading surfaces and let the tinted stages frame the work being explained. Respect reduced-motion settings on every page.
+
+Ground section backgrounds in the pathology illustrations and tonal accents. Give each CTA group a clear primary action, use verb-led labels, and describe preview-only actions accurately.

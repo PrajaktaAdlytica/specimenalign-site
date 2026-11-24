@@ -93,6 +93,10 @@ p, h1, h2, h3, figure { margin: 0; }
 .button-outline { color: var(--teal); background: #fff; border-color: #c1d1c6; box-shadow: 0 1px 2px #102c1d08; }
 .button-outline:hover { color: var(--deep-green); background: #f4f8f4; border-color: #a2b9aa; }
 .button > svg { flex-shrink: 0; }
+.button-feature {
+  background: linear-gradient(166deg, #2b6050, var(--teal) 70%);
+  box-shadow: inset 0 1px #ffffff30, 0 3px 7px #13382b25;
+}
 a.button > svg { transition: translate var(--detail-duration) var(--detail-ease); }
 @media (hover: hover) and (pointer: fine) {
   .button:hover { translate: 0 -1px; box-shadow: var(--hover-shadow); }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, CheckCircle, ClipboardText, Clock, FileText, Flask, ShieldCheck,
+  ArrowRight, CaretDown, CheckCircle, ClipboardText, Clock, FileText, Flask, ShieldCheck,
   UserCircle, WarningCircle,
 } from "@phosphor-icons/react";
 import { demoHref, demoInterest, products, siteHref } from "./content.js";
@@ -222,16 +222,24 @@ function IntakeForm({ demo = false }) {
       <button type="button" className="button button-outline" onClick={() => setSubmitted(false)}>Start again</button>
     </div> : <>
       <h2>{demo ? "Demo details" : "Your enquiry"}</h2>
-      <p>Use sample business details. This preview form operates locally.</p>
+      <p>Use sample business details. Your entries stay in this browser.</p>
       <form className="intake-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
         <div className="field-row">
           <label>Name<input ref={firstField} name="name" required autoComplete="name" /></label>
           <label>Work email<input name="email" required type="email" autoComplete="email" /></label>
         </div>
         <label>Hospital or network<input name="organization" required autoComplete="organization" /></label>
-        {demo ? <label>Product interest<select name="interest" defaultValue={interestOptions.includes(requested) ? requested : "Handoff Match"}>
-          {interestOptions.map((name) => <option key={name}>{name}</option>)}
-        </select></label> : <label>Topic<select name="topic"><option>Product questions</option><option>Pilot and pricing</option><option>Workspace access</option></select></label>}
+        <label>
+          {demo ? "Product interest" : "Topic"}
+          <span className="intake-select">
+            {demo ? <select name="interest" defaultValue={interestOptions.includes(requested) ? requested : "Handoff Match"}>
+              {interestOptions.map((name) => <option key={name}>{name}</option>)}
+            </select> : <select name="topic">
+              <option>Product questions</option><option>Pilot and pricing</option><option>Workspace access</option>
+            </select>}
+            <CaretDown size={16} weight="bold" aria-hidden="true" />
+          </span>
+        </label>
         <label>{demo ? "What would you like to review? (optional)" : "Message"}
           <textarea name="context" rows="3" maxLength="1200" required={!demo}
             placeholder={demo ? "For example, one OR service and its receiving lab" : undefined} />
@@ -262,8 +270,8 @@ function RequestDemoPage() {
 
 function ContactPage() {
   return <div className="shell editorial-page intake-page">
-    <SceneHero className="intake-scene" label="Contact" id="contact-page-title" title="Talk with us about your workflow."
-      description="Use this page for a general enquiry. For a walkthrough of a specific product or pilot scope, use the demo request."
+    <SceneHero className="intake-scene" label="Contact" id="contact-page-title" title="Let’s talk specimen handoffs."
+      description="Ask about the product, pilot scope, or workspace access."
       below={<>
         <div className="intake-desk-strip"><img src={sceneArt.workspace.src} width="1200" height="800" alt={sceneArt.workspace.alt} /></div>
         <div className="contact-links">

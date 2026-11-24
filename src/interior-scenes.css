@@ -167,8 +167,8 @@
 
 .intake-scene { align-items: start; }
 .intake-page .intake-card {
-  border-color: #d2e4d8; background: linear-gradient(150deg, #f2faf5, #fff 38%);
-  box-shadow: var(--panel-shadow);
+  border-color: #d2e4d8; background: radial-gradient(ellipse at 0 0, #e8f2eb, #f9fcfa 43%, white 72%);
+  box-shadow: var(--floating-shadow);
 }
 .intake-scene .contact-links { margin-top: 9px; }
 .intake-atlas-strip, .intake-desk-strip {
@@ -176,7 +176,8 @@
   border: 1px solid #d9e8e1; border-radius: 9px; background: radial-gradient(#e9f4f1, #fbfdfc);
 }
 .intake-atlas-strip img { width: 100%; height: auto; }
-.intake-desk-strip img { width: min(48%, 218px); height: auto; }
+.intake-desk-strip { background: radial-gradient(ellipse at 48% 65%, #dcece0, #f7faf6 76%); }
+.intake-desk-strip img { width: min(63%, 305px); height: auto; mix-blend-mode: multiply; }
 .intake-scene .intake-atlas-strip + .evidence-panel { margin-top: 8px; }
 .information-stage {
   padding: clamp(14px, 4vw, 43px); border: 1px solid var(--scene-line); border-radius: 16px;
