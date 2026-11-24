@@ -153,14 +153,22 @@ export function Assurances() {
   </div>;
 }
 
-export function Closing({ title = "Walk through a handoff with us.", detail = "Tell us which OR service and receiving lab you’d like to start with.", interest }) {
-  return <div className="contact-band">
+export function Closing({ title = "Walk through a handoff with us.", detail = "Tell us which OR service and receiving lab you’d like to start with.", interest, showHandoff = false }) {
+  return <div className={"contact-band" + (showHandoff ? " contact-band-handoff" : "")}>
     <div className="contact-band-copy" data-reveal="left">
       <h2>{title}</h2><p>{detail}</p>
       <a className="button button-feature" href={demoHref(interest)}>Request a guided demo <ArrowRight size={17} aria-hidden="true" /></a>
     </div>
-    <div className="contact-band-art" aria-hidden="true">
-      <img src="/images/scene-workspace.webp" width="1200" height="800" loading="lazy" alt="" />
-    </div>
+    {showHandoff ? <div className="closing-scene" data-reveal="right">
+      <img src={sceneArt.atlas.src} width="1740" height="580" loading="lazy" alt={sceneArt.atlas.alt} />
+      <div className="closing-receipts">
+        <div><ClipboardText size={20} aria-hidden="true" /><span>Expected by the OR</span><strong>3</strong></div>
+        <div><Check size={20} aria-hidden="true" /><span>Matched by the lab</span><strong>2</strong></div>
+        <div><WarningCircle size={20} aria-hidden="true" /><span>Needs staff review</span><strong>1</strong></div>
+      </div>
+      <small>Fictional handoff</small>
+    </div> : <div className="contact-band-art" aria-hidden="true">
+      <img src={sceneArt.workspace.src} width="1200" height="800" loading="lazy" alt="" />
+    </div>}
   </div>;
 }

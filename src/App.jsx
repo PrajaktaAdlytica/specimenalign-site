@@ -5,6 +5,7 @@ import { Brand, Header } from "./Header.jsx";
 import { HomeAtlas } from "./HomeAtlas.jsx";
 import { ProductPage, SignInPage } from "./Pages.jsx";
 import { Comparison, Review } from "./Review.jsx";
+import { sceneArt } from "./Scenes.jsx";
 import { Closing, FAQ, PilotCards, ProductGrid, Roles, SectionHeading, SourceCards } from "./Stories.jsx";
 import { productPath, products, readRoute, siteHref, sitePages } from "./content.js";
 import { useStoryMotion } from "./motion.js";
@@ -26,14 +27,17 @@ function HomePage() {
           <p>The operating room documents what it sends. Transport records what moves. The lab records what arrives. When one identifier differs, staff have to track down the original records before they can close the case.</p>
           <a className="text-link" href={siteHref("/problem")}>See where handoffs break down <ArrowRight size={17} aria-hidden="true" /></a>
         </div>
-        <SourceCards />
+        <div className="home-record-scene">
+          <img src={sceneArt["case-capture"].src} width="1200" height="800" loading="lazy" alt="" aria-hidden="true" data-reveal="up" />
+          <SourceCards />
+        </div>
       </section>
     </ChapterFrame>
     <section className="shell home-chapter" id="products" aria-labelledby="home-products-title">
       <SectionHeading id="home-products-title" label="Products" title="From capture to closure.">
         Four products carry the expected specimen list, source evidence, review decisions, and sign-off through one case.
       </SectionHeading>
-      <ProductGrid />
+      <ProductGrid dimensional />
       <div className="section-actions"><a className="button button-outline" href={siteHref("/products")}>Explore all products</a></div>
     </section>
     <ChapterFrame tone="evidence">
@@ -44,7 +48,10 @@ function HomePage() {
       <SectionHeading id="home-solutions-title" label="Solutions" title="One handoff, three perspectives.">
         Explore what each team needs to see and do as the case moves from the operating room to pathology.
       </SectionHeading>
-      <Roles />
+      <div className="home-roles-scene">
+        <img src={sceneArt.staff.src} alt={sceneArt.staff.alt} loading="lazy" data-reveal="left" />
+        <Roles />
+      </div>
       <div className="section-actions">
         <a className="text-link" href={siteHref("/solutions")}>Explore solutions by role <ArrowRight size={16} aria-hidden="true" /></a>
         <a className="text-link" href={siteHref("/trust")}>Understand deployment and access <ArrowRight size={16} aria-hidden="true" /></a>
@@ -52,9 +59,14 @@ function HomePage() {
     </section>
     <ChapterFrame tone="pilot">
       <section className="shell" id="pilot" aria-labelledby="home-pricing-title">
-        <SectionHeading id="home-pricing-title" label="Pricing" title="Start with one service.">
-          Evaluate 100 authorized retrospective handoffs with one OR service and its receiving lab before expanding.
-        </SectionHeading>
+        <div className="home-pilot-scene">
+          <div className="split-copy" data-reveal="left">
+            <p className="section-label">Pricing</p>
+            <h2 id="home-pricing-title">Start with one service.</h2>
+            <p>Evaluate 100 authorized retrospective handoffs with one OR service and its receiving lab before expanding.</p>
+          </div>
+          <img src={sceneArt.pricing.src} width="1200" height="800" alt={sceneArt.pricing.alt} loading="lazy" data-reveal="right" />
+        </div>
         <PilotCards compact />
       </section>
     </ChapterFrame>
@@ -62,7 +74,7 @@ function HomePage() {
       <SectionHeading id="home-faq-title" title="Questions before you start" />
       <FAQ />
     </section>
-    <section className="shell home-chapter" id="contact" aria-label="Contact SpecimenAlign"><Closing /></section>
+    <section className="shell home-chapter" id="contact" aria-label="Contact SpecimenAlign"><Closing showHandoff /></section>
   </>;
 }
 
