@@ -1,3 +1,4 @@
+import { CompanyDetails } from "./Announcement.jsx";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "@phosphor-icons/react";
 import { CompanyPage } from "./CompanyPages.jsx";
@@ -82,7 +83,7 @@ const footerColumns = [
   ["Products", products.map((product) => [product.name, productPath(product)])],
   ["Explore", [["Platform", "/platform"], ["The problem", "/problem"], ["Solutions", "/solutions"], ["Deployment & data", "/trust"]]],
   ["Get started", [["Pricing", "/pricing"], ["Sample handoff", "/demo"], ["Request a demo", "/request-demo"], ["Sign in", "/sign-in"]]],
-  ["Company", [["About", "/about"], ["Contact", "/contact"], ["Preview privacy", "/privacy"]]],
+  ["Company", [["About", "/about"], ["News", "/news/funding"], ["Contact", "/contact"], ["Preview privacy", "/privacy"]]],
 ];
 
 function Footer() {
@@ -92,6 +93,7 @@ function Footer() {
       <div className="footer-main">
         <div className="footer-brand">
           <Brand reverse />
+          <CompanyDetails />
           <p>Surgical specimen handoff reconciliation for operating room and pathology teams.</p>
         </div>
         <nav className="footer-nav" aria-label="Footer navigation">

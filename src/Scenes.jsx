@@ -1,3 +1,4 @@
+import { Announcement } from "./Announcement.jsx";
 export const sceneArt = {
   "case-capture": {
     src: "/images/scene-case-capture.webp", tone: "mint",
@@ -38,6 +39,7 @@ export function SceneHero({
 }) {
   return <section className={"scene-hero " + className} aria-labelledby={id} data-interior-hero>
     <div className="scene-copy">
+      <Announcement />
       <p className="section-label scene-label" data-interior-copy>
         {label}{tag && <span>{tag}</span>}
       </p>

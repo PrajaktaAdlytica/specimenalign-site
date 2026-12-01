@@ -249,3 +249,15 @@
   .intake-form .field-row { grid-template-columns: 1fr; }
   .hero-copy p.hero-kicker { font-size: .68rem; }
 }
+
+.funding-announcement { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:0 0 21px; padding:12px 15px; border:1px solid #dce7df; border-radius:10px; color:var(--teal); background:#f7faf7; font:500 .82rem/1.5 "Instrument Sans",sans-serif; text-align:left; }
+.hero-copy .funding-announcement { max-width:780px; margin-inline:auto; justify-content:center; }
+.funding-announcement time { white-space:nowrap; }
+.funding-announcement strong { font-weight:650; }
+.company-details { display:grid; gap:10px; margin:18px 0; font-size:.9rem; line-height:1.6; }
+.company-details address { font-style:normal; }
+.company-details [aria-disabled] { overflow-wrap:anywhere; user-select:text; }
+.press-copy { max-width:740px; margin:60px auto; }
+.press-copy p { margin:20px 0; line-height:1.75; }
+.press-copy h2 { font-size:32px; margin-top:38px; }
+.press-copy a { text-decoration:underline; }

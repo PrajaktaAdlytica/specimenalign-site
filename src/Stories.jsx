@@ -113,10 +113,10 @@ export function Roles() {
 
 export function PilotCards({ compact = false }) {
   const cardDetails = [
-    { name: "Paid Handoff Match pilot", Icon: Clock, lead: "Test one OR service and its receiving lab.",
+    { name: "Paid Handoff Match pilot", Icon: Clock, lead: "Test one OR service and its receiving lab. Quoted in CZK.",
       details: ["100 authorized retrospective handoffs", "Compare reviewer time and discrepancy findings", "Review false flags and match quality"],
       action: "Discuss pilot scope", compactAction: "Explore the paid pilot", interest: "Handoff Match" },
-    { name: "Annual hospital subscription", Icon: Buildings, lead: "Scope an ongoing rollout after the evaluation.",
+    { name: "Annual hospital subscription", Icon: Buildings, lead: "Scope an ongoing rollout after the evaluation. Annual pricing in CZK.",
       details: ["Annual agreement", "Scoped by procedure volume and participating sites", "Expand by service or site after validation"],
       action: "Discuss an annual rollout", compactAction: "Explore annual pricing", interest: "Full platform" },
   ];

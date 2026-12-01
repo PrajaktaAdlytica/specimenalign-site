@@ -1,3 +1,4 @@
+import { CompanyDetails } from "./Announcement.jsx";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, CaretDown, CheckCircle, ClipboardText, Clock, FileText, Flask, ShieldCheck,
@@ -115,7 +116,7 @@ function PlatformPage() {
 function PricingPage() {
   return <div className="shell editorial-page pricing-page">
     <SceneHero label="Pricing" id="pricing-page-title" title="Pilot the workflow. Then scope a subscription."
-      description="Evaluate Handoff Match in one service before deciding how to roll out. Both engagements are quoted for the hospital’s scope."
+      description="Evaluate Handoff Match in one service before deciding how to roll out. Both engagements are quoted in Czech koruna (CZK) for the hospital’s scope."
       actions={<a className="button" href="#pricing-options">Compare engagements</a>}>
       <IllustratedStage art={sceneArt.pricing}>
         <dl className="scope-snapshot">
@@ -274,6 +275,7 @@ function ContactPage() {
       description="Ask about the product, pilot scope, or workspace access."
       below={<>
         <div className="intake-desk-strip"><img src={sceneArt.workspace.src} width="1200" height="800" alt={sceneArt.workspace.alt} /></div>
+        <CompanyDetails />
         <div className="contact-links">
           <a className="text-link" href={demoHref()}>Request a guided demo <ArrowRight size={17} aria-hidden="true" /></a>
           <a className="text-link" href={siteHref("/pricing")}>See pilot and subscription scope <ArrowRight size={17} aria-hidden="true" /></a>
@@ -323,7 +325,31 @@ function DemoPage() {
   </div>;
 }
 
+function FundingPage() {
+  return <article className="shell editorial-page press-page">
+    <SceneHero label="Company news" id="funding-title"
+      title="SpecimenAlign raises USD 550,000 from RedQueen Fund."
+      description="Praha, Czechia · 28. 4. 2026">
+      <IllustratedStage art={sceneArt.atlas} />
+    </SceneHero>
+    <div className="press-copy">
+      <p>SpecimenAlign announces USD 550,000 in funding from RedQueen Fund on 28 April 2026. Based in Praha, Czechia, SpecimenAlign develops surgical specimen handoff reconciliation software for operating room and pathology teams.</p>
+      <h2>Bringing the handoff records together</h2>
+      <p>Procedure teams, transport teams and pathology labs may document the same specimen handoff in separate systems. SpecimenAlign brings the expected specimen list, transfer evidence and laboratory receipt records into one review workflow, helping staff investigate missing receipts and conflicting identifiers.</p>
+      <p>The product suite includes Case Capture, Handoff Match, Exception Desk and Closure Report. Suggested matches show the supporting source evidence. Staff review discrepancies, record decisions and authorize closure.</p>
+      <h2>A focused hospital evaluation</h2>
+      <p>The initial evaluation covers one operating room service and its receiving lab using 100 authorized retrospective handoffs. The proposed measures include reconciliation time, exception assignment time, confirmed discrepancies and false flags. Expansion follows review of match quality and staff workload.</p>
+      <h2>About SpecimenAlign</h2>
+      <p>SpecimenAlign builds software for surgical specimen handoff reconciliation. Its users include operating room nurses and pathology receiving staff, with specimen quality coordinators overseeing unresolved cases and closure records.</p>
+      <CompanyDetails />
+      <p>Investor information is available on the <a href="https://redqueenfund.com">RedQueen Fund website</a>.</p>
+    </div>
+    <Closing />
+  </article>;
+}
+
 const pages = {
+  "/news/funding": FundingPage,
   "/products": ProductsPage, "/problem": ProblemPage, "/solutions": SolutionsPage,
   "/platform": PlatformPage, "/pricing": PricingPage, "/trust": TrustPage,
   "/about": AboutPage, "/contact": ContactPage, "/request-demo": RequestDemoPage,

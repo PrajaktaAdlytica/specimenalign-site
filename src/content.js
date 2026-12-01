@@ -66,6 +66,7 @@ export const products = [
 ];
 
 export const sitePages = {
+  "/news/funding": ["SpecimenAlign raises USD 550,000 from RedQueen Fund", "Funding announcement dated 28 April 2026. SpecimenAlign, Praha, Czechia."],
   "/products": ["Products", "Explore the four SpecimenAlign products for surgical specimen handoff reconciliation."],
   "/problem": ["The problem", "See how missing receipts, conflicting identifiers, and unclear ownership complicate specimen handoff review."],
   "/solutions": ["Solutions", "Explore specimen handoff workflows for operating rooms, pathology receiving, and quality coordinators."],

@@ -1,3 +1,4 @@
+import { Announcement } from "./Announcement.jsx";
 import { ArrowRight, CaretDown, Check, ClipboardText, Flask, Package, WarningCircle } from "@phosphor-icons/react";
 import { demoHref } from "./content.js";
 
@@ -32,6 +33,7 @@ function HandoffRoute() {
 export function HomeAtlas() {
   return <section className="hero atlas-hero shell" aria-labelledby="hero-title">
     <div className="hero-copy">
+      <Announcement />
       <p className="section-label hero-kicker" data-hero-copy>Surgical specimen handoff reconciliation</p>
       <h1 id="hero-title">
         <span className="hero-line"><span data-hero-line>See the handoff from</span></span>{" "}
