@@ -1,3 +1,4 @@
+import { HomeTeam, TeamPage } from './Team';
 import { CompanyDetails } from "./Announcement.jsx";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "@phosphor-icons/react";
@@ -75,6 +76,7 @@ function HomePage() {
       <SectionHeading id="home-faq-title" title="Questions before you start" />
       <FAQ />
     </section>
+    <HomeTeam />
     <section className="shell home-chapter" id="contact" aria-label="Contact SpecimenAlign"><Closing showHandoff /></section>
   </>;
 }
@@ -83,7 +85,7 @@ const footerColumns = [
   ["Products", products.map((product) => [product.name, productPath(product)])],
   ["Explore", [["Platform", "/platform"], ["The problem", "/problem"], ["Solutions", "/solutions"], ["Deployment & data", "/trust"]]],
   ["Get started", [["Pricing", "/pricing"], ["Sample handoff", "/demo"], ["Request a demo", "/request-demo"], ["Sign in", "/sign-in"]]],
-  ["Company", [["About", "/about"], ["News", "/news/funding"], ["Contact", "/contact"], ["Preview privacy", "/privacy"]]],
+  ["Company", [["About", "/about"], ["Team", "/team"], ["News", "/news/funding"], ["Contact", "/contact"], ["Preview privacy", "/privacy"]]],
 ];
 
 function Footer() {
@@ -140,6 +142,7 @@ export function App() {
 
   let content = <CompanyPage route={route} />;
   if (home) content = <HomePage />;
+  else if (route === "/team") content = <TeamPage />;
   else if (product) content = <ProductPage product={product} />;
   else if (signIn) content = <SignInPage />;
 

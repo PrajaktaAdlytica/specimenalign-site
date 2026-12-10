@@ -75,6 +75,7 @@ export const sitePages = {
   "/pricing": ["Pricing", "Learn how the paid Handoff Match pilot and annual hospital subscription are scoped."],
   "/trust": ["Deployment & data", "Review the proposed deployment scope, access roles, source records, and hospital escalation process."],
   "/about": ["About", "Learn what SpecimenAlign is building for pathology operations teams."],
+  "/team": ["Team", "Meet the people behind SpecimenAlign’s specimen handoff workflow."],
   "/contact": ["Contact", "Find the right route for pilot, product, or access questions."],
   "/request-demo": ["Request a demo", "Tell us about your workflow and what you would like to see in a guided SpecimenAlign demo."],
   "/sign-in": ["Sign in", "Access the hospital workspace preview or explore a fictional handoff."],
